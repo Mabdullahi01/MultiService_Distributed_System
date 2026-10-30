@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block title %}Users · User Service{% endblock %}
+{% block content %}
+<h1>System users</h1>
+<p class="subtitle">SU_1 · Every user registered in the system.</p>
+
+<div class="stats">
+  {% for r in roles %}
+  <div class="stat"><div class="num">{{ counts[r] }}</div><div class="lbl">{{ r|capitalize }}s</div></div>
+  {% endfor %}
+</div>
+
+<div class="card">
+  <div class="toolbar">
+    <div class="filters">
+      <a class="btn small {{ '' if not current_role else 'secondary' }}" href="{{ url_for('list_users') }}">All</a>
+      {% for r in roles %}
+      <a class="btn small {{ '' if current_role == r else 'secondary' }}" href="{{ url_for('list_users', role=r) }}">{{ r|capitalize }}</a>
+      {% endfor %}
+    </div>
+    <a class="btn" href="{{ url_for('add_user') }}">+ Add user</a>
+  </div>
+  {% if users %}
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>ID</th><th>Name</th><th>Role</th></tr></thead>
+      <tbody>
+      {% for u in users %}
+        <tr><td><code>{{ u.id }}</code></td><td>{{ u.name }}</td><td><span class="badge {{ u.role }}">{{ u.role }}</span></td></tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% else %}
+  <p class="empty">No users yet. <a href="{{ url_for('add_user') }}">Add one</a> or <a href="{{ url_for('bulk_add_users') }}">import a list</a>.</p>
+  {% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block title %}Resolutions · Correction Service{% endblock %}
+{% block content %}
+<h1>Exam resolutions and corrections</h1>
+<p class="subtitle">ST_3 (partial) · Scans grouped by resolution sheet. Sheets are not yet linked to students: that association is made by the invigilator in Part 2.</p>
+<form method="get" class="toolbar">
+  <div class="actions" style="align-items:center">
+    <input type="number" name="exam_id" min="1" placeholder="Exam" value="{{ exam_id or '' }}" style="width:120px">
+    <button class="btn small" type="submit">Filter</button>
+    {% if exam_id %}<a class="btn small secondary" href="{{ url_for('resolutions') }}">Clear</a>{% endif %}
+  </div>
+  <span class="hint">{{ sheets|length }} sheet{{ '' if sheets|length == 1 else 's' }}</span>
+</form>
+{% for s in sheets %}
+<div class="card sheet-card">
+  <h2>
+    <span>Exam {{ s.exam_id }} · Sheet {{ s.sheet_id }}</span>
+    {% if s.complete %}
+      <span class="total">{{ '%g' % s.total }}<span class="hint"> / {{ '%g' % (max_grade * questions) }}</span></span>
+    {% else %}
+      <span class="badge pending">Correction in progress</span>
+    {% endif %}
+  </h2>
+  <div class="thumbs">
+    {% for p in s.pages %}
+    <div>
+      <a class="thumb" href="{{ url_for('page_image', page_id=p.id) }}" target="_blank">
+        <img src="{{ url_for('page_image', page_id=p.id) }}" alt="Question {{ p.question_number }}" loading="lazy">
+        <div class="meta">
+          <span>Question {{ p.question_number }}</span>
+          {% if p.evaluated %}<span class="grade">{{ '%g' % p.grade }}</span>{% else %}<span class="badge pending">Pending</span>{% endif %}
+        </div>
+      </a>
+      {% if p.comment %}<div class="comment">{{ p.comment }}</div>{% endif %}
+    </div>
+    {% endfor %}
+  </div>
+</div>
+{% else %}
+<div class="card"><p class="empty">No resolutions uploaded yet.</p></div>
+{% endfor %}
+{% endblock %}

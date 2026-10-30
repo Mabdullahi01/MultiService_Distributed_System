@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block title %}Print job #{{ job.id }} · Printing Service{% endblock %}
+{% block content %}
+<h1>{{ job.course }}</h1>
+<p class="subtitle">Print job #{{ job.id }} · Exam {{ job.exam_id }} · {{ job.exam_date }}</p>
+
+<div class="grid">
+  <div class="card">
+    <h2>Summary</h2>
+    <dl class="detail-list">
+      <dt>Exam</dt><dd><code>{{ job.exam_id }}</code></dd>
+      <dt>Sheets</dt><dd>{{ job.n_sheets }}</dd>
+      <dt>Pages</dt><dd>{{ job.n_pages }} ({{ job.n_pages // job.n_sheets }} per sheet: cover + {{ questions }} questions)</dd>
+      <dt>Printed at</dt><dd>{{ job.created_at.strftime('%Y-%m-%d %H:%M') }}</dd>
+      <dt>PDF size</dt><dd>{{ (job.pdf_file|length / 1024)|round(1) }} KB</dd>
+    </dl>
+    <p style="margin-top:16px"><a class="btn" href="{{ url_for('job_pdf', job_id=job.id) }}" target="_blank">Open PDF</a></p>
+  </div>
+  <div class="card">
+    <h2>About the QR codes</h2>
+    <p>Each sheet carries its unique identifier in a QR code, printed in the four corners of every page.</p>
+    <p class="hint">The identifier does not reveal the student: the association between sheet and student is only made by the invigilator during the exam (Part 2).</p>
+  </div>
+</div>
+
+<div class="card">
+  <h2>Resolution sheets</h2>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Sheet # in PDF</th><th>Identifier (QR value)</th><th>PDF pages</th></tr></thead>
+      <tbody>
+      {% set per = job.n_pages // job.n_sheets %}
+      {% for s in job.sheets %}
+        <tr>
+          <td>{{ s.sheet_number }}</td>
+          <td><code>{{ s.id }}</code></td>
+          <td>{{ (s.sheet_number - 1) * per + 1 }}–{{ s.sheet_number * per }}</td>
+        </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

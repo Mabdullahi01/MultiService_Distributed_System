@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}Enroll students · Admin Service{% endblock %}
+{% block content %}
+<h1>Enroll students</h1>
+<p class="subtitle">AD_2 · {{ exam.course }} (exam #{{ exam.id }}) · {{ exam.enrollments|length }} already enrolled</p>
+<div class="grid">
+  <div class="card">
+    <form method="post">
+      <div class="field">
+        <label for="student_ids">Student identifiers</label>
+        <textarea id="student_ids" name="student_ids" placeholder="1, 2, 5&#10;7&#10;8" required>{{ student_ids }}</textarea>
+        <div class="hint">Separate identifiers with commas, spaces or new lines.</div>
+      </div>
+      <div class="actions">
+        <button class="btn" type="submit">Enroll</button>
+        <a class="btn secondary" href="{{ url_for('exam_detail', exam_id=exam.id) }}">Cancel</a>
+      </div>
+    </form>
+  </div>
+  <div class="card">
+    <h2>How it works</h2>
+    <p>Use the identifiers of students registered in the <strong>User Service</strong>.</p>
+    <p>If the User Service is running, every identifier is checked and non-students are rejected. If it is offline, the identifiers are accepted without validation.</p>
+    <p class="hint">Students already enrolled in this exam are skipped.</p>
+  </div>
+</div>
+{% endblock %}

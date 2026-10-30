@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block title %}Bulk add · User Service{% endblock %}
+{% block content %}
+<h1>Bulk add users</h1>
+<p class="subtitle">SU_3 · Import many users at once from a CSV file or pasted text.</p>
+
+{% if errors %}
+<div class="flash error"><ul>{% for e in errors %}<li>{{ e }}</li>{% endfor %}</ul></div>
+{% endif %}
+
+<div class="grid">
+  <div class="card">
+    <form method="post" enctype="multipart/form-data">
+      <div class="field">
+        <label for="csv_file">CSV file</label>
+        <input type="file" id="csv_file" name="csv_file" accept=".csv,text/csv,text/plain">
+      </div>
+      <div class="field">
+        <label for="csv_text">…or paste the rows here</label>
+        <textarea id="csv_text" name="csv_text" placeholder="name,password,role">{{ csv_text }}</textarea>
+        <div class="hint">If a file is chosen, it takes precedence over the text box.</div>
+      </div>
+      <button class="btn" type="submit">Import users</button>
+    </form>
+  </div>
+  <div class="card">
+    <h2>Format</h2>
+    <p>One user per line: <code>name,password,role</code>. A header line starting with <code>name</code> is optional.</p>
+    <p>Valid roles: <code>administrator</code>, <code>professor</code>, <code>student</code>, <code>invigilator</code>.</p>
+<pre><code>name,password,role
+Ana Silva,pass123,student
+Rui Costa,pass123,professor
+Marta Lopes,pass123,invigilator</code></pre>
+    <p class="hint">The import is all-or-nothing: if any line is invalid, nothing is added.</p>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,17 @@
+<form method="get" class="toolbar">
+  <div class="actions" style="align-items:center">
+    <input type="number" name="exam_id" min="1" placeholder="Exam" value="{{ filters.exam_id or '' }}" style="width:110px">
+    <select name="question" style="width:140px">
+      <option value="">All questions</option>
+      {% for q in range(1, questions + 1) %}
+      <option value="{{ q }}" {{ 'selected' if filters.question == q }}>Question {{ q }}</option>
+      {% endfor %}
+    </select>
+    <input type="number" name="professor_id" min="1" placeholder="Professor ID" value="{{ filters.professor_id or '' }}" style="width:140px">
+    <button class="btn small" type="submit">Filter</button>
+    {% if filters.exam_id or filters.question or filters.professor_id %}
+    <a class="btn small secondary" href="{{ url_for(request.endpoint) }}">Clear</a>
+    {% endif %}
+  </div>
+  <span class="hint">{{ pages|length }} answer{{ '' if pages|length == 1 else 's' }}</span>
+</form>

@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}Schedule exam · Admin Service{% endblock %}
+{% block content %}
+<h1>Schedule an exam</h1>
+<p class="subtitle">AD_1 · Every exam has {{ 4 }} questions; the identifier is assigned automatically.</p>
+<div class="card" style="max-width:520px">
+  <form method="post">
+    <div class="field">
+      <label for="course">Course</label>
+      <input type="text" id="course" name="course" value="{{ form.get('course', '') }}" placeholder="e.g. Mathematics A" required>
+    </div>
+    <div class="field">
+      <label for="date">Date and time</label>
+      <input type="datetime-local" id="date" name="date" value="{{ form.get('date', '') }}" required>
+    </div>
+    <button class="btn" type="submit">Schedule exam</button>
+  </form>
+</div>
+{% endblock %}

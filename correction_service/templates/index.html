@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Correction Service</h1>
+<p class="subtitle">Scanned resolutions are split into one page per question; QR codes are removed before professors see them.</p>
+<div class="stats">
+  <div class="stat"><div class="num">{{ stats.uploads }}</div><div class="lbl">Scans uploaded</div></div>
+  <div class="stat"><div class="num">{{ stats.pages }}</div><div class="lbl">Answer pages</div></div>
+  <div class="stat"><div class="num">{{ stats.pending }}</div><div class="lbl">To correct</div></div>
+  <div class="stat"><div class="num">{{ stats.corrected }}</div><div class="lbl">Corrected</div></div>
+  <div class="stat"><div class="num">{{ stats.assignments }}</div><div class="lbl">Assignments</div></div>
+</div>
+<div class="grid">
+  <div class="card">
+    <h2>Administrators</h2>
+    <p><a href="{{ url_for('assignments') }}">Assign professors to questions</a> <span class="hint">· AD_4</span></p>
+    <p><a href="{{ url_for('upload_scan') }}">Upload a scan of exam resolutions</a> <span class="hint">· AD_5</span></p>
+  </div>
+  <div class="card">
+    <h2>Professors</h2>
+    <p><a href="{{ url_for('to_correct') }}">Answers to correct</a> <span class="hint">· PR_1, PR_2</span></p>
+    <p><a href="{{ url_for('corrected') }}">Corrected answers</a> <span class="hint">· PR_3</span></p>
+  </div>
+  <div class="card">
+    <h2>Students</h2>
+    <p><a href="{{ url_for('resolutions') }}">Resolution scans and corrections</a> <span class="hint">· ST_3</span></p>
+  </div>
+</div>
+{% endblock %}

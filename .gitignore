@@ -1,0 +1,22 @@
+# Python
+__pycache__/
+*.py[cod]
+
+# Virtual environment
+venv/
+.venv/
+
+# SQLite databases (recreated automatically on first start)
+*.db
+*.sqlite3
+
+# Course submission files and provided material
+*.zip
+REPORT.pdf
+REPORT.md
+Pdf-processing code/
+
+# Editors and OS
+.vscode/
+.idea/
+.DS_Store

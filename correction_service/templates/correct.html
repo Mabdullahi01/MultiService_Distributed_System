@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block title %}Correct answer #{{ page.id }} · Correction Service{% endblock %}
+{% block content %}
+<h1>Answer #{{ page.id }}</h1>
+<p class="subtitle">PR_2 · Exam {{ page.exam_id }} · Question {{ page.question_number }}
+  {% if assigned %}· assigned to professor {{ assigned }}{% else %}· no professor assigned{% endif %}</p>
+<div class="page-viewer">
+  <div class="card" style="padding:12px">
+    <img class="page-image" src="{{ url_for('page_image', page_id=page.id) }}" alt="Answer page (QR code removed)">
+  </div>
+  <div class="card">
+    <h2>{{ 'Update grade' if page.evaluated else 'Grade' }}</h2>
+    {% if page.evaluated %}
+    <p><span class="badge done">Graded {{ '%g' % page.grade }}/{{ '%g' % max_grade }}</span></p>
+    {% endif %}
+    <form method="post">
+      <div class="field">
+        <label for="grade">Grade (0 – {{ '%g' % max_grade }})</label>
+        <input type="number" id="grade" name="grade" min="0" max="{{ max_grade }}" step="0.1"
+               value="{{ '%g' % page.grade if page.grade is not none else '' }}" required autofocus>
+      </div>
+      <div class="field">
+        <label for="comment">Comment for the student <span class="hint">(optional)</span></label>
+        <textarea id="comment" name="comment" style="min-height:110px;font-family:inherit">{{ page.comment or '' }}</textarea>
+      </div>
+      <div class="actions">
+        <button class="btn" type="submit" name="action" value="next">Save &amp; next</button>
+        <button class="btn secondary" type="submit" name="action" value="list">Save</button>
+      </div>
+    </form>
+    <p class="hint" style="margin-top:14px">{{ remaining }} answer{{ '' if remaining == 1 else 's' }} to question {{ page.question_number }} of exam {{ page.exam_id }} still to correct.</p>
+  </div>
+</div>
+{% endblock %}

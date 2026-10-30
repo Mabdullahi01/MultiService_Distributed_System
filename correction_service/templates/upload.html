@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% block title %}Upload scan · Correction Service{% endblock %}
+{% block content %}
+<h1>Upload scanned resolutions</h1>
+<p class="subtitle">AD_5 · The PDF is split into pages, the QR code of each page is read and removed, and every question page is queued for correction.</p>
+<div class="grid">
+  <div class="card">
+    <form method="post" enctype="multipart/form-data">
+      <div class="field">
+        <label for="exam_id">Exam identifier</label>
+        <input type="number" id="exam_id" name="exam_id" min="1" required>
+      </div>
+      <div class="field">
+        <label for="scan">Scanned PDF</label>
+        <input type="file" id="scan" name="scan" accept="application/pdf,.pdf" required>
+        <div class="hint">Processing takes a few seconds per sheet.</div>
+      </div>
+      <button class="btn" type="submit">Upload and split</button>
+    </form>
+  </div>
+  <div class="card">
+    <h2>Expected format</h2>
+    <p>Each resolution sheet has <strong>{{ pages_per_sheet }} pages</strong>: an instructions cover page followed by one page per question ({{ questions }}). The sheets must appear in order, as printed.</p>
+    <p>Every page carries the sheet's QR code; the position inside the sheet determines the question number.</p>
+    <p class="hint">The upload is rejected if a sheet has no readable QR code, mixed QR codes, or was already uploaded.</p>
+  </div>
+</div>
+
+<div class="card">
+  <h2>Uploaded scans</h2>
+  {% if scans %}
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>ID</th><th>Exam</th><th>File</th><th>Sheets</th><th>Pages</th><th>Corrected</th><th>Uploaded</th><th></th></tr></thead>
+      <tbody>
+      {% for s in scans %}
+        {% set done = s.questions|selectattr('evaluated')|list|length %}
+        <tr>
+          <td><code>{{ s.id }}</code></td>
+          <td><code>{{ s.exam_id }}</code></td>
+          <td>{{ s.filename }}</td>
+          <td>{{ s.n_sheets }}</td>
+          <td>{{ s.n_pages }}</td>
+          <td><span class="badge {{ 'done' if done == s.questions|length else 'pending' }}">{{ done }}/{{ s.questions|length }}</span></td>
+          <td>{{ s.uploaded_at.strftime('%Y-%m-%d %H:%M') }}</td>
+          <td><a class="btn small secondary" href="{{ url_for('scan_pdf', scan_id=s.id) }}" target="_blank">Original PDF</a></td>
+        </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% else %}
+  <p class="empty">No scans uploaded yet.</p>
+  {% endif %}
+</div>
+{% endblock %}

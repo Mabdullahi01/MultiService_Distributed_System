@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+{% block title %}Exam #{{ exam.id }} · Admin Service{% endblock %}
+{% block content %}
+<h1>{{ exam.course }}</h1>
+<p class="subtitle">Exam #{{ exam.id }} · {{ exam.date.strftime('%A, %d %B %Y at %H:%M') }}</p>
+
+<div class="grid">
+  <div class="card">
+    <h2>Details</h2>
+    <dl class="detail-list">
+      <dt>Identifier</dt><dd><code>{{ exam.id }}</code></dd>
+      <dt>Course</dt><dd>{{ exam.course }}</dd>
+      <dt>Date</dt><dd>{{ exam.date.strftime('%Y-%m-%d %H:%M') }}</dd>
+      <dt>Questions</dt><dd>{{ questions }}</dd>
+      <dt>Enrolled</dt><dd>{{ exam.enrollments|length }} students</dd>
+    </dl>
+  </div>
+
+  <div class="card">
+    <h2>Resolution sheets (AD_3)</h2>
+    {% if exam.is_printed %}
+      <p><span class="badge done">Printed</span></p>
+      <dl class="detail-list">
+        <dt>Print job</dt><dd><code>#{{ exam.print_job_id }}</code></dd>
+        <dt>Sheets</dt><dd>{{ exam.printed_sheets }} ({{ exam.printed_sheets * questions }} pages)</dd>
+        <dt>Ordered at</dt><dd>{{ exam.printed_at.strftime('%Y-%m-%d %H:%M') }}</dd>
+      </dl>
+      <p style="margin-top:14px"><a class="btn small secondary" href="{{ printing_url }}" target="_blank">Open Printing Service</a></p>
+    {% else %}
+      <p class="hint">One sheet ({{ questions }} pages) is printed per enrolled student. Only the number of students is sent to the printing entity, never their identities. After printing, enrollments are closed.</p>
+      <form method="post" action="{{ url_for('order_printing', exam_id=exam.id) }}">
+        <button class="btn" type="submit" {{ 'disabled' if not exam.enrollments }}>
+          Order printing of {{ exam.enrollments|length }} sheets
+        </button>
+      </form>
+    {% endif %}
+  </div>
+</div>
+
+<div class="card">
+  <div class="toolbar">
+    <h2 style="margin:0">Enrolled students</h2>
+    {% if not exam.is_printed %}
+    <a class="btn" href="{{ url_for('enroll_students', exam_id=exam.id) }}">+ Enroll students</a>
+    {% endif %}
+  </div>
+  {% if exam.enrollments %}
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Student ID</th><th></th></tr></thead>
+      <tbody>
+      {% for en in exam.enrollments %}
+        <tr>
+          <td><code>{{ en.student_id }}</code></td>
+          <td style="text-align:right">
+            {% if not exam.is_printed %}
+            <form class="inline" method="post" action="{{ url_for('remove_enrollment', exam_id=exam.id, student_id=en.student_id) }}">
+              <button class="btn small danger" type="submit">Remove</button>
+            </form>
+            {% endif %}
+          </td>
+        </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% else %}
+  <p class="empty">No students enrolled yet.</p>
+  {% endif %}
+</div>
+{% endblock %}

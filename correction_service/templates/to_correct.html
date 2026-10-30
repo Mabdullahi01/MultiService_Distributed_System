@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}To correct · Correction Service{% endblock %}
+{% block content %}
+<h1>Answers to correct</h1>
+<p class="subtitle">PR_1 · Answers not yet graded. In Part 1 every answer is listed; filter by professor to preview what each one will see in Part 2.</p>
+<div class="card">
+  {% include "_filters.html" %}
+  {% if pages %}
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Answer</th><th>Exam</th><th>Question</th><th>Assigned professor</th><th></th></tr></thead>
+      <tbody>
+      {% for p in pages %}
+        {% set prof = assigned.get((p.exam_id, p.question_number)) %}
+        <tr>
+          <td><code>#{{ p.id }}</code></td>
+          <td><code>{{ p.exam_id }}</code></td>
+          <td>Q{{ p.question_number }}</td>
+          <td>{% if prof %}<code>{{ prof }}</code>{% else %}<span class="badge pending">Unassigned</span>{% endif %}</td>
+          <td style="text-align:right"><a class="btn small" href="{{ url_for('correct', page_id=p.id) }}">Correct</a></td>
+        </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% else %}
+  <p class="empty">Nothing to correct.</p>
+  {% endif %}
+</div>
+{% endblock %}

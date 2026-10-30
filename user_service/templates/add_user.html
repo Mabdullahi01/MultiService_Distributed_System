@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}Add user · User Service{% endblock %}
+{% block content %}
+<h1>Add user</h1>
+<p class="subtitle">SU_2 · Register a single user. The identifier is assigned automatically.</p>
+<div class="card" style="max-width:520px">
+  <form method="post" autocomplete="off">
+    <div class="field">
+      <label for="name">Name</label>
+      <input type="text" id="name" name="name" autocomplete="off" value="{{ form.get('name', '') }}" required>
+    </div>
+    <div class="field">
+      <label for="password">Password</label>
+      <input type="password" id="password" name="password" autocomplete="new-password" required>
+      <div class="hint">Stored as a salted hash.</div>
+    </div>
+    <div class="field">
+      <label for="role">Role</label>
+      <select id="role" name="role" required>
+        {% for r in roles %}
+        <option value="{{ r }}" {{ 'selected' if form.get('role') == r }}>{{ r|capitalize }}</option>
+        {% endfor %}
+      </select>
+    </div>
+    <button class="btn" type="submit">Create user</button>
+  </form>
+</div>
+{% endblock %}

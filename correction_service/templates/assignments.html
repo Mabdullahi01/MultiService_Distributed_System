@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% block title %}Assignments · Correction Service{% endblock %}
+{% block content %}
+<h1>Professor assignments</h1>
+<p class="subtitle">AD_4 · Each question of an exam is corrected by a single professor.</p>
+<div class="grid">
+  <div class="card">
+    <h2>Assign a professor</h2>
+    <form method="post">
+      <div class="field">
+        <label for="exam_id">Exam identifier</label>
+        <input type="number" id="exam_id" name="exam_id" min="1" required>
+      </div>
+      <div class="field">
+        <label for="question_number">Question</label>
+        <select id="question_number" name="question_number" required>
+          {% for q in range(1, questions + 1) %}<option value="{{ q }}">Question {{ q }}</option>{% endfor %}
+        </select>
+      </div>
+      <div class="field">
+        <label for="professor_id">Professor identifier</label>
+        <input type="number" id="professor_id" name="professor_id" min="1" required>
+        <div class="hint">Checked against the User Service when it is running. Assigning an already assigned question replaces the professor.</div>
+      </div>
+      <button class="btn" type="submit">Assign</button>
+    </form>
+  </div>
+  <div class="card">
+    <h2>Current assignments</h2>
+    {% if assignments %}
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Exam</th><th>Question</th><th>Professor</th><th></th></tr></thead>
+        <tbody>
+        {% for a in assignments %}
+          <tr>
+            <td><code>{{ a.exam_id }}</code></td>
+            <td>Q{{ a.question_number }}</td>
+            <td><code>{{ a.professor_id }}</code></td>
+            <td style="text-align:right">
+              <form class="inline" method="post" action="{{ url_for('delete_assignment', assignment_id=a.id) }}">
+                <button class="btn small danger" type="submit">Remove</button>
+              </form>
+            </td>
+          </tr>
+        {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    {% else %}
+    <p class="empty">No assignments yet.</p>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

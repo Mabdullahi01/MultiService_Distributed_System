@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}Exams · Admin Service{% endblock %}
+{% block content %}
+<h1>Scheduled exams</h1>
+<p class="subtitle">All exams, ordered by date.</p>
+<div class="card">
+  <div class="toolbar">
+    <span class="hint">{{ exams|length }} exam{{ '' if exams|length == 1 else 's' }}</span>
+    <a class="btn" href="{{ url_for('schedule_exam') }}">+ Schedule exam</a>
+  </div>
+  {% if exams %}
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>ID</th><th>Course</th><th>Date</th><th>Students</th><th>Sheets</th><th></th></tr></thead>
+      <tbody>
+      {% for e in exams %}
+        <tr>
+          <td><code>{{ e.id }}</code></td>
+          <td>{{ e.course }}</td>
+          <td>{{ e.date.strftime('%Y-%m-%d %H:%M') }}</td>
+          <td>{{ e.enrollments|length }}</td>
+          <td>
+            {% if e.is_printed %}<span class="badge done">Printed ({{ e.printed_sheets }})</span>
+            {% else %}<span class="badge pending">Not printed</span>{% endif %}
+          </td>
+          <td><a class="btn small secondary" href="{{ url_for('exam_detail', exam_id=e.id) }}">Open</a></td>
+        </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% else %}
+  <p class="empty">No exams scheduled yet. <a href="{{ url_for('schedule_exam') }}">Schedule the first one</a>.</p>
+  {% endif %}
+</div>
+{% endblock %}

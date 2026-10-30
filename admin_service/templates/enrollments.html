@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}Enrollments · Admin Service{% endblock %}
+{% block content %}
+<h1>Student enrollments</h1>
+<p class="subtitle">ST_1 · Exams each student is enrolled in. In Part 2 this will be filtered to the logged-in student.</p>
+<div class="card">
+  <form method="get" class="toolbar">
+    <div class="actions" style="align-items:center">
+      <input type="number" name="student_id" min="1" placeholder="Filter by student ID" value="{{ student_id or '' }}" style="width:220px">
+      <button class="btn small" type="submit">Filter</button>
+      {% if student_id %}<a class="btn small secondary" href="{{ url_for('list_enrollments') }}">Clear</a>{% endif %}
+    </div>
+    <span class="hint">{{ enrollments|length }} enrollment{{ '' if enrollments|length == 1 else 's' }}</span>
+  </form>
+  {% if enrollments %}
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Student ID</th><th>Exam</th><th>Course</th><th>Date</th><th>Sheets</th></tr></thead>
+      <tbody>
+      {% for en in enrollments %}
+        <tr>
+          <td><code>{{ en.student_id }}</code></td>
+          <td><a href="{{ url_for('exam_detail', exam_id=en.exam.id) }}">#{{ en.exam.id }}</a></td>
+          <td>{{ en.exam.course }}</td>
+          <td>{{ en.exam.date.strftime('%Y-%m-%d %H:%M') }}</td>
+          <td>{% if en.exam.is_printed %}<span class="badge done">Printed</span>{% else %}<span class="badge pending">Not printed</span>{% endif %}</td>
+        </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% else %}
+  <p class="empty">No enrollments found.</p>
+  {% endif %}
+</div>
+{% endblock %}

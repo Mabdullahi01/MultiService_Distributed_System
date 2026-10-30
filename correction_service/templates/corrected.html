@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}Corrected · Correction Service{% endblock %}
+{% block content %}
+<h1>Corrected answers</h1>
+<p class="subtitle">PR_3 · Answers already graded. Open one to review or change the grade.</p>
+<div class="card">
+  {% include "_filters.html" %}
+  {% if pages %}
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Answer</th><th>Exam</th><th>Question</th><th>Grade</th><th>Corrected by</th><th>Corrected at</th><th></th></tr></thead>
+      <tbody>
+      {% for p in pages %}
+        <tr>
+          <td><code>#{{ p.id }}</code></td>
+          <td><code>{{ p.exam_id }}</code></td>
+          <td>Q{{ p.question_number }}</td>
+          <td class="grade">{{ '%g' % p.grade }}<span class="hint">/{{ '%g' % max_grade }}</span></td>
+          <td>{% if p.corrected_by %}<code>{{ p.corrected_by }}</code>{% else %}<span class="hint">—</span>{% endif %}</td>
+          <td>{{ p.corrected_at.strftime('%Y-%m-%d %H:%M') if p.corrected_at else '—' }}</td>
+          <td style="text-align:right"><a class="btn small secondary" href="{{ url_for('correct', page_id=p.id) }}">Review</a></td>
+        </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% else %}
+  <p class="empty">No answers corrected yet.</p>
+  {% endif %}
+</div>
+{% endblock %}
