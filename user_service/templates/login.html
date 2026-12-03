@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Super user login · User Service{% endblock %}
+{% block content %}
+<h1>Super user login</h1>
+<p class="subtitle">Only the super user manages users here. Everyone else logs in through the Proxy.</p>
+<div class="card" style="max-width:420px">
+  <form method="post">
+    <div class="field">
+      <label for="password">Super user password</label>
+      <input type="password" id="password" name="password" autocomplete="current-password" required autofocus>
+    </div>
+    <button class="btn" type="submit">Log in</button>
+  </form>
+</div>
+{% endblock %}
