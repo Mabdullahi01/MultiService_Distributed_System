@@ -1,0 +1,7 @@
+{% extends "base.html" %}
+{% block title %}Error {{ code }} · National Exams{% endblock %}
+{% block content %}
+<h1>Error {{ code }}</h1>
+<p class="subtitle">{{ message }}</p>
+<p><a class="btn secondary" href="{{ url_for('home') }}">Back to home</a></p>
+{% endblock %}

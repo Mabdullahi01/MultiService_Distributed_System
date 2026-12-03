@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Home · National Exams{% endblock %}
+{% block content %}
+<h1>Welcome, {{ user.name }}</h1>
+<p class="subtitle">Logged in as {{ user.role }} (id {{ user.id }}).</p>
+<div class="card">
+  {% if menu %}
+  <h2>What you can do</h2>
+  <ul>
+    {% for label, link in menu %}
+    <li><a href="{{ link }}">{{ label }}</a></li>
+    {% endfor %}
+  </ul>
+  {% elif user.role == 'invigilator' %}
+  <h2>Exam presence</h2>
+  <p class="empty">Registering students on their resolution sheets is coming soon.</p>
+  {% else %}
+  <p class="empty">There is nothing available for your role yet.</p>
+  {% endif %}
+</div>
+{% endblock %}
