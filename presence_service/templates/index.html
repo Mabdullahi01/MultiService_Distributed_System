@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Exam presence</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='presence.css') }}">
+  <!-- QR reader (camera and photo). https://github.com/mebjas/html5-qrcode -->
+  <script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js" defer></script>
+  <script src="{{ url_for('static', filename='presence.js') }}" defer></script>
+</head>
+<body data-base="{{ request.script_root }}">
+<main>
+  <h1>Exam presence</h1>
+  <p class="subtitle">EI_1 · Give each student a resolution sheet.</p>
+
+  <section class="card">
+    <label for="exam">Exam</label>
+    <select id="exam"><option value="">Loading exams…</option></select>
+    <div id="exam-info" class="info" hidden>
+      <div class="progress"><div id="progress-bar"></div></div>
+      <span id="progress-text"></span>
+    </div>
+  </section>
+
+  <section class="card" id="register-card" hidden>
+    <h2>Register a student</h2>
+    <form id="register-form" autocomplete="off">
+      <label for="student">Student identifier</label>
+      <input id="student" inputmode="numeric" pattern="[0-9]*" placeholder="e.g. 12" required>
+      <div id="student-name" class="hint"></div>
+
+      <label for="sheet">Resolution sheet (QR code)</label>
+      <div class="row">
+        <input id="sheet" placeholder="Scan or type" required>
+        <button type="button" class="btn secondary" id="scan-btn">Scan</button>
+      </div>
+      <div id="reader" hidden></div>
+      <div class="hint">
+        No camera preview? <label class="link" for="photo">Take a photo of the QR code</label>
+        <input type="file" id="photo" accept="image/*" capture="environment" hidden>
+      </div>
+      <div id="qr-file-reader" hidden></div>
+
+      <button type="submit" class="btn wide" id="register-btn">Register</button>
+    </form>
+    <div id="message" class="message" role="status" hidden></div>
+  </section>
+
+  <section class="card" id="list-card" hidden>
+    <div class="toolbar">
+      <h2>Students</h2>
+      <select id="filter" aria-label="Show">
+        <option value="all">All</option>
+        <option value="missing">Not registered</option>
+        <option value="done">Registered</option>
+      </select>
+    </div>
+    <input id="search" type="search" placeholder="Search by id or name">
+    <ul id="students"></ul>
+  </section>
+</main>
+</body>
+</html>
